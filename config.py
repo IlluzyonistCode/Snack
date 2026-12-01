@@ -1,0 +1,154 @@
+import os
+from pathlib import Path
+
+
+class AppConfig:
+    APP_NAME = 'Snack'
+    APP_VERSION = '1.0.0'
+    ENCODING = 'utf-8'
+    BACKUP_SUFFIX = '.backup'
+    BACKUP_TIMESTAMP_FORMAT = '%Y%m%d_%H%M%S'
+    JSON_INDENT = 2
+    JSON_ENSURE_ASCII = False
+
+
+class BrowserConfig:
+    BRAVE_PROCESS_NAMES = frozenset({'brave.exe'})
+    FIREFOX_PROCESS_NAMES = frozenset({'firefox.exe', 'waterfox.exe', 'librewolf.exe'})
+    ALL_PROCESS_NAMES = frozenset(BRAVE_PROCESS_NAMES | FIREFOX_PROCESS_NAMES)
+
+    BRAVE_VENDOR_DIR = 'BraveSoftware'
+    BRAVE_PRODUCT_DIR = 'Brave-Browser'
+    BRAVE_USER_DATA_DIR = 'User Data'
+    BRAVE_LOCAL_STATE_FILE = 'Local State'
+
+    FIREFOX_VENDOR_DIR = 'Mozilla'
+    FIREFOX_PRODUCT_DIR = 'Firefox'
+    FIREFOX_PROFILES_DIR = 'Profiles'
+    FIREFOX_PROFILES_INI = 'profiles.ini'
+
+    CHROMIUM_PROFILE_FOLDERS = frozenset({'Default'} | {f'Profile {i}' for i in range(1, 20)})
+
+    LOCALAPPDATA_ENV = 'LOCALAPPDATA'
+    APPDATA_ENV = 'APPDATA'
+
+
+class CookieConfig:
+    EXPIRY_MS_SCHEMA_VERSION = 16
+
+    COLUMN_ORIGIN_ATTRIBUTES = 'originAttributes'
+    COLUMN_ORIGIN_KEY = 'originKey'
+    COLUMN_KEY = 'key'
+    COLUMN_VALUE = 'value'
+    COLUMN_HOST = 'host'
+    COLUMN_PATH = 'path'
+    COLUMN_EXPIRY = 'expiry'
+    COLUMN_NAME = 'name'
+    COLUMN_IS_SECURE = 'isSecure'
+    COLUMN_IS_HTTP_ONLY = 'isHttpOnly'
+    COLUMN_SAME_SITE = 'sameSite'
+    COLUMN_SCHEME_MAP = 'schemeMap'
+    COLUMN_SCOPE = 'scope'
+    COLUMN_SECURE = 'secure'
+    COLUMN_OWNER = 'owner'
+    COLUMN_IN_BROWSER_ELEMENT = 'inBrowserElement'
+    COLUMN_RAW_SAME_SITE = 'rawSameSite'
+    COLUMN_SOURCE_SCHEME = 'sourceScheme'
+    COLUMN_SOURCE_PORT = 'sourcePort'
+    COLUMN_LAST_ACCESSED = 'lastAccessed'
+    COLUMN_CREATION_TIME = 'creationTime'
+    COLUMN_IS_SESSION = 'isSession'
+    COLUMN_SCHEME = 'scheme'
+
+    DEFAULT_SAME_SITE = 1
+    DEFAULT_SCHEME_MAP = 3
+    DEFAULT_SCOPE = 0
+    DEFAULT_IN_BROWSER_ELEMENT = 0
+
+    COLUMN_ORDER_COOKIES = [
+        COLUMN_NAME, COLUMN_VALUE, COLUMN_HOST, COLUMN_PATH, COLUMN_EXPIRY,
+        COLUMN_LAST_ACCESSED, COLUMN_CREATION_TIME,
+        COLUMN_IS_SECURE, COLUMN_IS_HTTP_ONLY,
+        COLUMN_IS_SESSION, COLUMN_SCHEME,
+        COLUMN_SAME_SITE, COLUMN_RAW_SAME_SITE,
+        COLUMN_SCHEME_MAP,
+        COLUMN_SOURCE_SCHEME, COLUMN_SOURCE_PORT,
+        COLUMN_ORIGIN_ATTRIBUTES, COLUMN_IN_BROWSER_ELEMENT,
+    ]
+
+    COLUMN_ORDER_LS = [
+        COLUMN_ORIGIN_ATTRIBUTES, COLUMN_ORIGIN_KEY, COLUMN_KEY, COLUMN_VALUE,
+        COLUMN_SCOPE, COLUMN_SECURE, COLUMN_OWNER,
+    ]
+
+
+class StorageConfig:
+    COMPRESSION_NONE = 0
+    COMPRESSION_SNAPPY = 1
+    COMPRESSION_THRESHOLD = 256
+
+    CONVERSION_TYPE_UTF8 = 1
+    CONVERSION_TYPE_BINARY = 2
+    CONVERSION_TYPE_JSON = 0
+
+    UTF16_DETECTION_RATIO = 4
+
+    LS_DIR_NAME = 'ls'
+    LS_DB_NAME = 'data.sqlite'
+    USAGE_FILE_NAME = 'usage'
+    METADATA_FILE_NAME = '.metadata-v2'
+
+    ORIGIN_SEPARATOR = '+++'
+
+    META_PREFIXES = frozenset({b'META:', b'METAACCESS:', b'METAPAYLOAD:'})
+    NEW_FORMAT_SEPARATOR = b'\x00\x01'
+    OLD_FORMAT_SEPARATOR = b'\x00'
+    ORIGIN_PREFIX = b'_'
+    PARTITION_SEPARATOR = b'^'
+    TIMESTAMP_MARKER = b'\x00'
+
+    TYPE_MARKER_STRING = 0x01
+    TYPE_MARKER_BINARY = 0x02
+    TYPE_MARKER_JSON = 0x00
+    VALID_TYPE_MARKERS = frozenset({TYPE_MARKER_STRING, TYPE_MARKER_BINARY, TYPE_MARKER_JSON})
+
+    LEVELDB_BLOCK_TRAILER_SIZE = 5
+    LEVELDB_FOOTER_SIZE = 48
+    LEVELDB_MAGIC = 0xdb4775248b80fb57
+    LEVELDB_WAL_BLOCK_SIZE = 32768
+    LEVELDB_WAL_HEADER_SIZE = 7
+    LEVELDB_MAX_RESTARTS = 100000
+    LEVELDB_MAX_UNSHARED = 1024 * 1024
+    LEVELDB_MAX_VALUE_LEN = 100 * 1024 * 1024
+
+
+class DisplayConfig:
+    from colorama import Fore, Style
+    RESET = Style.RESET_ALL
+    BOLD = Style.BRIGHT
+    DIM = Style.DIM
+    RED = Fore.RED
+    GREEN = Fore.GREEN
+    YELLOW = Fore.YELLOW
+    CYAN = Fore.CYAN
+    BLUE = Fore.BLUE
+    MAGENTA = Fore.MAGENTA
+    WHITE = Fore.WHITE
+
+    SYMBOL_SUCCESS = '✅'
+    SYMBOL_WARNING = '⚠️ '
+    SYMBOL_ERROR = '❌'
+    SYMBOL_INFO = 'ℹ️ '
+    SYMBOL_ARROW = '→'
+    SYMBOL_BULLET = '•'
+    SYMBOL_CHECK = '✓'
+    SYMBOL_CROSS = '✗'
+    SYMBOL_PROMPT = '>'
+
+    INFO_PREFIX = '[INFO] '
+    WARNING_PREFIX = '[WARNING] '
+    ERROR_PREFIX = '[ERROR] '
+    SUCCESS_PREFIX = '[SUCCESS] '
+
+    MENU_WIDTH = 60
+    TABLE_COLUMN_GAP = '  '
